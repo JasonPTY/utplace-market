@@ -1,0 +1,284 @@
+<!-- Messages View - Vista de mensajes/chat -->
+<div class="view-content">
+    <!-- Enhanced Page Header -->
+    <section class="page-header gradient-header">
+        <div class="container">
+            <div class="page-header-content">
+                <div class="page-title-section">
+                    <div class="title-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="title-content">
+                        <h1 class="page-title">Mensajes</h1>
+                        <p class="page-subtitle">Conecta con compradores y vendedores de manera segura</p>
+                        <div class="messages-stats">
+                            <span class="stat-item">
+                                <i class="fas fa-envelope"></i>
+                                <span id="totalMessages">12 conversaciones</span>
+                            </span>
+                            <br>
+                            <span class="stat-item">
+                                <i class="fas fa-bell"></i>
+                                <span id="unreadCount">3 sin leer</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Chat Interface -->
+    <section class="messages-section">
+        <div class="container">
+            <div class="chat-interface">
+                <!-- Enhanced Conversations Sidebar -->
+                <div class="conversations-sidebar">
+                    <div class="sidebar-header">
+                        <div class="header-title">
+                            <h3>Conversaciones</h3>
+                            <span class="conversations-count" id="conversationsCount">12</span>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn btn-ghost btn-sm" id="refreshChats" title="Actualizar">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                            <button class="btn btn-primary btn-sm" id="newConversationBtn">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Chat Search -->
+                    <div class="chat-search">
+                        <div class="search-input-wrapper">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" class="search-input" placeholder="Buscar conversaciones..." id="chatSearchInput">
+                            <button class="clear-search" id="clearSearch" style="display: none;">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Chat Filter Tabs -->
+                    <div class="chat-filters">
+                        <button class="filter-tab active" data-filter="all">
+                            Todas <span class="filter-count">12</span>
+                        </button>
+                        <button class="filter-tab" data-filter="archived">
+                            Archivadas <span class="filter-count">2</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Conversations List -->
+                    <div class="conversations-list" id="conversationsList">
+                        <div class="conversation-item" data-user-id="user3">
+                            <div class="conversation-avatar-container">
+                                <div class="conversation-avatar-placeholder">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="online-indicator"></div>
+                            </div>
+                            <div class="conversation-content">
+                                <div class="conversation-header">
+                                    <h4 class="conversation-name">Ana Rodríguez</h4>
+                                    <span class="conversation-time">1d</span>
+                                </div>
+                                <div class="conversation-preview">¿Cuándo podemos agendar la tutoría?</div>
+                                <div class="conversation-meta">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="conversation-item" data-user-id="user4">
+                            <div class="conversation-avatar-container">
+                                <div class="conversation-avatar-placeholder">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="online-indicator"></div>
+                            </div>
+                            <div class="conversation-content">
+                                <div class="conversation-header">
+                                    <h4 class="conversation-name">Pedro López</h4>
+                                    <span class="conversation-time">3d</span>
+                                </div>
+                                <div class="conversation-preview">El iPad se ve excelente, ¿incluye el Apple Pencil?</div>
+                                <div class="conversation-meta">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enhanced Chat Area -->
+                <div class="chat-main-area" id="chatMainArea">
+                    <!-- Chat Header -->
+                    <div class="chat-header">
+                        <div class="chat-user-info">
+                            <div class="chat-avatar-container">
+                                <div class="chat-avatar-placeholder">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="online-indicator active"></div>
+                            </div>
+                            <div class="chat-details">
+                                <h3 class="chat-user-name">María García</h3>
+                                <div class="chat-status">
+                                    <span class="status-text">En línea</span>
+                                    <span class="last-seen">Visto hace 2 min</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-actions">
+                            <button class="btn btn-ghost btn-sm" title="Información del usuario">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                            <button class="btn btn-ghost btn-sm" title="Buscar en conversación">
+                                <i class="fas fa-search"></i>
+                            </button>
+                            <button class="btn btn-ghost btn-sm" title="Más opciones">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Chat Messages -->
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Date Separator -->
+                        <div class="date-separator">
+                            <span>Hoy</span>
+                        </div>
+
+                        <!-- Received Message -->
+                        <div class="message received">
+                            <div class="message-avatar-placeholder">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="message-bubble">
+                                <div class="message-content">
+                                    <p>Hola, me interesa tu libro de Cálculo Diferencial. ¿Podrías enviarme más fotos?</p>
+                                </div>
+                                <div class="message-meta">
+                                    <span class="message-time">14:30</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sent Message -->
+                        <div class="message sent">
+                            <div class="message-bubble">
+                                <div class="message-content">
+                                    <p>¡Hola! Claro, te envío algunas fotos adicionales. El libro está en excelente estado.</p>
+                                </div>
+                                <div class="message-meta">
+                                    <span class="message-time">14:32</span>
+                                    <span class="message-status">
+                                        <i class="fas fa-check-double read"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Image Message -->
+                        <div class="message sent">
+                            <div class="message-bubble">
+                                <div class="message-content">
+                                    <div class="message-images">
+                                        <img src="src/frontend/images/products/book-detail1.jpg" alt="Detalle del libro" class="message-image">
+                                        <img src="src/frontend/images/products/book-detail2.jpg" alt="Detalle del libro" class="message-image">
+                                    </div>
+                                </div>
+                                <div class="message-meta">
+                                    <span class="message-time">14:33</span>
+                                    <span class="message-status">
+                                        <i class="fas fa-check-double read"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Received Message -->
+                        <div class="message received">
+                            <div class="message-avatar-placeholder">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="message-bubble">
+                                <div class="message-content">
+                                    <p>Se ve perfecto! ¿Cuándo podríamos encontrarnos en el campus para verlo en persona?</p>
+                                </div>
+                                <div class="message-meta">
+                                    <span class="message-time">14:35</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- System Message -->
+                        <div class="message system">
+                            <div class="system-content">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Recuerda siempre encontrarte en lugares públicos y seguros del campus</span>
+                            </div>
+                        </div>
+
+                        <!-- Typing Indicator -->
+                        <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                            <div class="message-avatar-placeholder">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="typing-bubble">
+                                <div class="typing-animation">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Enhanced Chat Input -->
+                    <div class="chat-input-area">                        
+                        <div class="input-container">
+                            <div class="input-actions-left">
+                                <button class="input-btn" title="Adjuntar archivo">
+                                    <i class="fas fa-paperclip"></i>
+                                </button>
+                                <button class="input-btn" title="Enviar imagen">
+                                    <i class="fas fa-image"></i>
+                                </button>
+                                <button class="input-btn" title="Emoji">
+                                    <i class="fas fa-smile"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="message-input-wrapper">
+                                <textarea class="message-input" placeholder="Escribe un mensaje..." rows="1" id="messageInput"></textarea>
+                                <div class="input-counter">0/500</div>
+                            </div>
+                            
+                            <div class="input-actions-right">
+                                <button class="send-button" id="sendMessageBtn" disabled>
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty State for No Conversation Selected -->
+                <div class="chat-empty-state" id="chatEmptyState" style="display: none;">
+                    <div class="empty-content">
+                        <div class="empty-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>Selecciona una conversación</h3>
+                        <p>Elige una conversación de la lista para comenzar a chatear</p>
+                        <button class="btn btn-primary" id="startNewChatBtn">
+                            <i class="fas fa-plus"></i>
+                            Iniciar nueva conversación
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

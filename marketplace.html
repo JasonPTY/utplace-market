@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTPlace - Marketplace Universitario UTP</title>
+    <meta name="description" content="UTPlace - Marketplace digital exclusivo para la comunidad UTP. Compra, vende e intercambia productos y servicios de forma segura.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="src/frontend/images/banner_logo.png">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="src/frontend/css/marketplace.css">
+    <link rel="stylesheet" href="src/frontend/css/components.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header" id="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <!-- Logo -->
+                <div class="nav-brand">
+                    <img src="src/frontend/images/banner_logo.png" alt="UTPlace" class="nav-logo">
+                    <span class="brand-text">UTPlace</span>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <div class="search-bar">
+                        <input type="text" placeholder="¿Qué estás buscando?" class="search-input" id="searchInput">
+                        <button class="search-btn" id="searchBtn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="nav-menu" id="navMenu">
+                    <a href="#" class="nav-link active">
+                        <i class="fas fa-home"></i>
+                        <span>Inicio</span>
+                    </a>
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-heart"></i>
+                        <span>Favoritos</span>
+                        <span class="badge">3</span>
+                    </a>
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Vender</span>
+                    </a>
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-comments"></i>
+                        <span>Mensajes</span>
+                        <span class="badge">2</span>
+                    </a>
+                    <div class="nav-divider"></div>
+                    <div class="user-menu">
+                        <button class="user-btn" id="userBtn">
+                            <img src="src/frontend/images/default-avatar.png" alt="Usuario" class="user-avatar">
+                            <span class="user-name">Juan Pérez</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="user-dropdown" id="userDropdown">
+                            <a href="#" class="dropdown-item">
+                                <i class="fas fa-user"></i>
+                                Mi Perfil
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <i class="fas fa-box"></i>
+                                Mis Productos
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <i class="fas fa-shopping-bag"></i>
+                                Mis Compras
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <i class="fas fa-cog"></i>
+                                Configuración
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="src/frontend/html/login.html" class="dropdown-item">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Cerrar Sesión
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-toggle" id="mobileToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Marketplace exclusivo para la <span class="highlight">comunidad UTP</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Compra, vende e intercambia productos y servicios con estudiantes y personal de la Universidad Tecnológica de Panamá
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">2,847</span>
+                        <span class="stat-label">Productos</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">1,250</span>
+                        <span class="stat-label">Usuarios activos</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">98%</span>
+                        <span class="stat-label">Satisfacción</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters Section -->
+        <section class="filters-section">
+            <div class="container">
+                <div class="filters-container">
+                    <!-- Categories Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Categorías</label>
+                        <div class="category-tabs" id="categoryTabs">
+                            <button class="category-tab active" data-category="all">
+                                <i class="fas fa-th-large"></i>
+                                Todas
+                            </button>
+                            <button class="category-tab" data-category="books">
+                                <i class="fas fa-book"></i>
+                                Libros
+                            </button>
+                            <button class="category-tab" data-category="electronics">
+                                <i class="fas fa-laptop"></i>
+                                Electrónicos
+                            </button>
+                            <button class="category-tab" data-category="furniture">
+                                <i class="fas fa-chair"></i>
+                                Muebles
+                            </button>
+                            <button class="category-tab" data-category="services">
+                                <i class="fas fa-handshake"></i>
+                                Servicios
+                            </button>
+                            <button class="category-tab" data-category="clothing">
+                                <i class="fas fa-tshirt"></i>
+                                Ropa
+                            </button>
+                            <button class="category-tab" data-category="sports">
+                                <i class="fas fa-football-ball"></i>
+                                Deportes
+                            </button>
+                            <button class="category-tab" data-category="others">
+                                <i class="fas fa-ellipsis-h"></i>
+                                Otros
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Additional Filters -->
+                    <div class="filter-actions">
+                        <div class="filter-group">
+                            <select class="filter-select" id="priceFilter">
+                                <option value="">Precio</option>
+                                <option value="0-25">$0 - $25</option>
+                                <option value="25-50">$25 - $50</option>
+                                <option value="50-100">$50 - $100</option>
+                                <option value="100-200">$100 - $200</option>
+                                <option value="200+">$200+</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <select class="filter-select" id="locationFilter">
+                                <option value="">Ubicación</option>
+                                <option value="campus-central">Campus Central</option>
+                                <option value="campus-azuero">Campus Azuero</option>
+                                <option value="campus-chiriqui">Campus Chiriquí</option>
+                                <option value="campus-colon">Campus Colón</option>
+                                <option value="campus-veraguas">Campus Veraguas</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <select class="filter-select" id="sortFilter">
+                                <option value="recent">Más recientes</option>
+                                <option value="price-low">Precio: menor a mayor</option>
+                                <option value="price-high">Precio: mayor a menor</option>
+                                <option value="popular">Más populares</option>
+                            </select>
+                        </div>
+                        <button class="filter-reset" id="filterReset">
+                            <i class="fas fa-undo"></i>
+                            Limpiar filtros
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Grid -->
+        <section class="products-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Productos destacados</h2>
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="grid" id="gridView">
+                            <i class="fas fa-th"></i>
+                        </button>
+                        <button class="view-btn" data-view="list" id="listView">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+                    <!-- Product Card 1 -->
+                    <article class="product-card" data-category="books">
+                        <div class="product-image">
+                            <img src="src/frontend/images/products/book1.jpg" alt="Cálculo Diferencial" loading="lazy">
+                            <button class="favorite-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <div class="product-badge">Nuevo</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Cálculo Diferencial - Stewart</h3>
+                            <p class="product-description">Libro en excelente estado, usado solo un semestre</p>
+                            <div class="product-meta">
+                                <span class="product-price">$45.00</span>
+                                <span class="product-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Campus Central
+                                </span>
+                            </div>
+                            <div class="product-footer">
+                                <div class="seller-info">
+                                    <img src="src/frontend/images/avatars/user1.jpg" alt="María García" class="seller-avatar">
+                                    <span class="seller-name">María García</span>
+                                    <div class="seller-rating">
+                                        <i class="fas fa-star"></i>
+                                        <span>4.8</span>
+                                    </div>
+                                </div>
+                                <button class="contact-btn">
+                                    <i class="fas fa-comment"></i>
+                                    Contactar
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Product Card 2 -->
+                    <article class="product-card" data-category="electronics">
+                        <div class="product-image">
+                            <img src="src/frontend/images/products/laptop1.jpg" alt="Laptop HP" loading="lazy">
+                            <button class="favorite-btn active">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <div class="product-badge hot">Popular</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Laptop HP Pavilion 15"</h3>
+                            <p class="product-description">i5, 8GB RAM, 256GB SSD, ideal para programación</p>
+                            <div class="product-meta">
+                                <span class="product-price">$650.00</span>
+                                <span class="product-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Campus Central
+                                </span>
+                            </div>
+                            <div class="product-footer">
+                                <div class="seller-info">
+                                    <img src="src/frontend/images/avatars/user2.jpg" alt="Carlos Mendoza" class="seller-avatar">
+                                    <span class="seller-name">Carlos Mendoza</span>
+                                    <div class="seller-rating">
+                                        <i class="fas fa-star"></i>
+                                        <span>4.9</span>
+                                    </div>
+                                </div>
+                                <button class="contact-btn">
+                                    <i class="fas fa-comment"></i>
+                                    Contactar
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Product Card 3 -->
+                    <article class="product-card" data-category="services">
+                        <div class="product-image">
+                            <img src="src/frontend/images/products/tutoring.jpg" alt="Tutorías de Matemáticas" loading="lazy">
+                            <button class="favorite-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Tutorías de Matemáticas</h3>
+                            <p class="product-description">Clases personalizadas de Cálculo y Álgebra</p>
+                            <div class="product-meta">
+                                <span class="product-price">$15.00<small>/hora</small></span>
+                                <span class="product-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Online/Presencial
+                                </span>
+                            </div>
+                            <div class="product-footer">
+                                <div class="seller-info">
+                                    <img src="src/frontend/images/avatars/user3.jpg" alt="Ana Rodríguez" class="seller-avatar">
+                                    <span class="seller-name">Ana Rodríguez</span>
+                                    <div class="seller-rating">
+                                        <i class="fas fa-star"></i>
+                                        <span>5.0</span>
+                                    </div>
+                                </div>
+                                <button class="contact-btn">
+                                    <i class="fas fa-comment"></i>
+                                    Contactar
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Product Card 4 -->
+                    <article class="product-card" data-category="furniture">
+                        <div class="product-image">
+                            <img src="src/frontend/images/products/desk1.jpg" alt="Escritorio de estudio" loading="lazy">
+                            <button class="favorite-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Escritorio de estudio</h3>
+                            <p class="product-description">Escritorio amplio con cajones, perfecto estado</p>
+                            <div class="product-meta">
+                                <span class="product-price">$120.00</span>
+                                <span class="product-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Campus Central
+                                </span>
+                            </div>
+                            <div class="product-footer">
+                                <div class="seller-info">
+                                    <img src="src/frontend/images/avatars/user4.jpg" alt="Luis Hernández" class="seller-avatar">
+                                    <span class="seller-name">Luis Hernández</span>
+                                    <div class="seller-rating">
+                                        <i class="fas fa-star"></i>
+                                        <span>4.7</span>
+                                    </div>
+                                </div>
+                                <button class="contact-btn">
+                                    <i class="fas fa-comment"></i>
+                                    Contactar
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Product Card 5 -->
+                    <article class="product-card" data-category="electronics">
+                        <div class="product-image">
+                            <img src="src/frontend/images/products/phone1.jpg" alt="iPhone 13" loading="lazy">
+                            <button class="favorite-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <div class="product-badge">Oferta</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">iPhone 13 128GB</h3>
+                            <p class="product-description">Como nuevo, con caja y accesorios originales</p>
+                            <div class="product-meta">
+                                <span class="product-price">$780.00</span>
+                                <span class="product-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Campus Chiriquí
+                                </span>
+                            </div>
+                            <div class="product-footer">
+                                <div class="seller-info">
+                                    <img src="src/frontend/images/avatars/user5.jpg" alt="Sofía Chen" class="seller-avatar">
+                                    <span class="seller-name">Sofía Chen</span>
+                                    <div class="seller-rating">
+                                        <i class="fas fa-star"></i>
+                                        <span>4.9</span>
+                                    </div>
+                                </div>
+                                <button class="contact-btn">
+                                    <i class="fas fa-comment"></i>
+                                    Contactar
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Product Card 6 -->
+                    <article class="product-card" data-category="books">
+                        <div class="product-image">
+                            <img src="src/frontend/images/products/programming-book.jpg" alt="Libro de Programación" loading="lazy">
+                            <button class="favorite-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Clean Code - Robert Martin</h3>
+                            <p class="product-description">Libro esencial para programadores, excelente estado</p>
+                            <div class="product-meta">
+                                <span class="product-price">$35.00</span>
+                                <span class="product-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Campus Central
+                                </span>
+                            </div>
+                            <div class="product-footer">
+                                <div class="seller-info">
+                                    <img src="src/frontend/images/avatars/user6.jpg" alt="Diego Vargas" class="seller-avatar">
+                                    <span class="seller-name">Diego Vargas</span>
+                                    <div class="seller-rating">
+                                        <i class="fas fa-star"></i>
+                                        <span>4.8</span>
+                                    </div>
+                                </div>
+                                <button class="contact-btn">
+                                    <i class="fas fa-comment"></i>
+                                    Contactar
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Load More Button -->
+                <div class="load-more-container">
+                    <button class="load-more-btn" id="loadMoreBtn">
+                        <i class="fas fa-plus"></i>
+                        Cargar más productos
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <button class="quick-action-btn" id="sellBtn" title="Vender producto">
+                <i class="fas fa-plus"></i>
+            </button>
+            <button class="quick-action-btn" id="chatBtn" title="Mensajes">
+                <i class="fas fa-comments"></i>
+                <span class="notification-dot"></span>
+            </button>
+            <button class="quick-action-btn" id="scrollTopBtn" title="Ir arriba">
+                <i class="fas fa-arrow-up"></i>
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <img src="src/frontend/images/UTPlace_logo_icono_web.png" alt="UTPlace" class="footer-logo">
+                        <span class="footer-brand-text">UTPlace</span>
+                    </div>
+                    <p class="footer-description">
+                        Marketplace exclusivo para la comunidad UTP. Compra, vende e intercambia de forma segura.
+                    </p>
+                    <div class="footer-stats">
+                        <span>2,847 productos activos</span>
+                        <span>1,250 usuarios registrados</span>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">Marketplace</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Explorar productos</a></li>
+                        <li><a href="#">Vender</a></li>
+                        <li><a href="#">Categorías</a></li>
+                        <li><a href="#">Favoritos</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">Soporte</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Centro de ayuda</a></li>
+                        <li><a href="#">Política de seguridad</a></li>
+                        <li><a href="#">Términos de uso</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">Universidad</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">UTP Official</a></li>
+                        <li><a href="#">Campus</a></li>
+                        <li><a href="#">Estudiantes</a></li>
+                        <li><a href="#">Profesores</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="footer-copyright">
+                    © 2025 UTPlace. Marketplace exclusivo para la comunidad UTP.
+                </p>
+                <div class="footer-social">
+                    <span>Síguenos:</span>
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="src/frontend/js/marketplace.js"></script>
+</body>
+</html>
